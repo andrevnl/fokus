@@ -4,8 +4,15 @@ const btnAdicionarTarefa = document.querySelector(".app__button--add-task");
 const formAdicionarTarefa = document.querySelector(".app__form-add-task");
 const textarea = document.querySelector(".app__form-textarea");
 const ulTarefas = document.querySelector(".app__section-task-list");
+const btnCancelarTarefa = document.querySelector(
+  ".app__form-footer__button--cancel",
+);
 
 const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+function atualizarTarefas() {
+  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
 
 function criarElementoTarefa(tarefa) {
   const li = document.createElement("li");
@@ -25,6 +32,19 @@ function criarElementoTarefa(tarefa) {
   const botao = document.createElement("button");
   botao.classList.add("app_button-edit");
 
+  botao.onclick = () => {
+    debugger;
+    const novaDescricao = prompt(
+      "Digite a nova descrição da tarefa:",
+      tarefa.descricao,
+    );
+    if (novaDescricao !== null && novaDescricao.trim() !== "") {
+      tarefa.descricao = novaDescricao;
+      paragrafo.textContent = novaDescricao;
+      atualizarTarefas();
+    }
+  };
+
   const imagemBotao = document.createElement("img");
 
   imagemBotao.src = "./imagens/edit.png";
@@ -41,6 +61,11 @@ btnAdicionarTarefa.addEventListener("click", () => {
   formAdicionarTarefa.classList.toggle("hidden");
 });
 
+btnCancelarTarefa.addEventListener("click", () => {
+  formAdicionarTarefa.classList.add("hidden");
+  textarea.value = "";
+});
+
 formAdicionarTarefa.addEventListener("submit", (evento) => {
   evento.preventDefault();
   const descricaoTarefa = textarea.value;
@@ -54,7 +79,7 @@ formAdicionarTarefa.addEventListener("submit", (evento) => {
   textarea.value = "";
   formAdicionarTarefa.classList.add("hidden");
 
-  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+  atualizarTarefas();
 });
 
 tarefas.forEach((tarefa) => {
