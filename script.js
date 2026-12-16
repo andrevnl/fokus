@@ -75,6 +75,13 @@ const contagemRegressiva = () => {
   if (tempoDecorridoEmSegundos <= 0) {
     musicaBeep.play();
     console.log("Temporizador finalizado!");
+
+    const focoAtivo = html.getAttribute("data-contexto") === "foco";
+    if (focoAtivo) {
+      const evento = new CustomEvent("focoFinalizado");
+      document.dispatchEvent(evento);
+    }
+
     zerar();
     return;
   }
