@@ -40,7 +40,6 @@ function criarElementoTarefa(tarefa) {
   botao.classList.add("app_button-edit");
 
   botao.onclick = () => {
-    debugger;
     const novaDescricao = prompt(
       "Digite a nova descrição da tarefa:",
       tarefa.descricao,
@@ -139,29 +138,33 @@ document.addEventListener("focoFinalizado", () => {
 });
 
 const removerTarefas = (somenteCompletas) => {
-  const selector = somenteCompletas ? ".app__section-task-list-item-complete" : ".app__section-task-list-item";
-  const tarefas = document.querySelectorAll(selector);
+  const selector = somenteCompletas
+    ? ".app__section-task-list-item-complete"
+    : ".app__section-task-list-item";
+  const tarefasCriadas = document.querySelectorAll(selector);
 
-  if (tarefas.length === 0) {
+  if (tarefasCriadas.length === 0) {
     alert("Não há tarefas para remover.");
     return;
   }
 
   const confirmacao = confirm(
-    `Tem certeza que deseja remover ${tarefas.length} tarefa(s)?`,
+    `Tem certeza que deseja remover ${tarefasCriadas.length} tarefa(s)?`,
   );
   if (confirmacao) {
-    tarefas.forEach((tarefa) => {
+    tarefasCriadas.forEach((tarefa) => {
       tarefa.remove();
     });
-    tarefas = somenteCompletas ? tarefas.filter((tarefa) => !tarefa.completa) : [];
+    tarefas = somenteCompletas
+      ? tarefas.filter((tarefa) => !tarefa.completa)
+      : [];
     atualizarTarefas();
   }
 };
 
 btnRemoverConcluidas.onclick = () => {
   removerTarefas(true);
-}
+};
 
 btnRemoverTodas.onclick = () => {
   removerTarefas(false);
